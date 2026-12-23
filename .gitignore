@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+data/
+*.sqlite*
+*.tsbuildinfo
+test-results/
+playwright-report/
+.DS_Store
+*.log
+.bookingpro/
+# local IDE, private keys and OS artifacts
+.vscode/
+.idea/
+*.pem
+*.key
+Thumbs.db
+coverage/

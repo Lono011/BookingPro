@@ -1,0 +1,10 @@
+{$CADDY_DOMAIN} {
+    encode zstd gzip
+    request_body {
+        max_size 256KB
+    }
+    reverse_proxy app:3000 {
+        # Never pass a browser-supplied IP to the application's rate limiter.
+        header_up X-Real-IP {remote_host}
+    }
+}

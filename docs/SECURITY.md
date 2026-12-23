@@ -1,0 +1,17 @@
+# Security · Release 0.5
+
+## Controls implemented
+
+- All administrative routes and JSON operations require a validated session; Supabase additionally checks the admin profile and exact business ID. Local sessions now use random opaque tokens, persisted only as hashes together with the private session secret and an 8-hour expiry. Logout revokes the token server-side; rotating the secret invalidates old local sessions.
+- Auth cookies are HttpOnly and SameSite; public HTTPS uses Secure. Nonce-based Content Security Policy on application pages, `frame-ancestors 'none'`, nosniff, HSTS, `no-referrer`, no-store for admin/API/confirmation, and robots exclusions. CSP deliberately permits inline styles for component layout and external HTTPS images selected by administrators. No third-party browser scripts are needed.
+- Mutation origin checking uses the configured canonical APP_URL, not arbitrary forwarded hosts. Explicit proxy trust accepts only a valid single IP from an infrastructure-controlled `X-Real-IP`. Without that guarantee, limits use a shared bucket. Persistent per-IP (when trusted), account, phone and global login/booking quotas reduce abuse; they do not prove phone ownership or stop distributed abuse.
+- Strict Zod input checks, JSON content-type and body-size limits, database overlap constraints and transactions, and minimized public booking receipt. Public APIs do not expose customer records, customer identifiers or raw link tokens; receipts contain visit details, their receipt ID and an optional one-time Telegram link URL.
+- Database configuration fails closed for partial Supabase settings, ambiguous public modes, missing business IDs, and unsafe hosted-local configuration. No silent fallback when Supabase setup is incomplete. Explicit hosted portfolio mode uses only fictional public contacts and disables Telegram.
+- PostgreSQL migration denies direct access to private tables/RPCs from anon/authenticated roles. The server secret is never a browser key. Telegram webhook and cron worker use independent configured secrets; link tokens are hashed, one-time and expiring.
+- `.gitignore` and `.dockerignore` exclude private environment files, data and build artifacts. CI includes a production dependency audit; Dependabot is configured for weekly dependency review.
+
+## Before accepting real customer bookings
+
+A full external penetration test has not been performed. Verify current dependency advisories, real Supabase Auth/RLS and tenant isolation, reverse proxy configuration, TLS, backup/restore, error tracking without personal data, and Telegram delivery on the deployed infrastructure. Add bot mitigation (e.g. server-verified CAPTCHA), contact verification/confirmation, abuse monitoring and rate policies suitable for the real business. Shared limits can be exhausted by other users; distributed abuse still needs infrastructure/WAF controls. Do not give the public an admin account on the same demo instance. Set concrete retention, export/deletion and privacy processes with the business owner. Notification retries can duplicate delivery after ambiguous failures. Larger deployments need pagination/date-bounded availability reads and load testing.
+
+Security references: [Next.js CSP](https://nextjs.org/docs/app/guides/content-security-policy), [MDN forwarded-IP trust](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Forwarded-For).

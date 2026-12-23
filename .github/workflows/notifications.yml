@@ -1,0 +1,21 @@
+name: Notifications
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: bookingpro-notifications
+jobs:
+  deliver:
+    if: ${{ vars.BOOKINGPRO_CRON_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger authenticated worker
+        env:
+          URL: ${{ secrets.BOOKINGPRO_CRON_URL }}
+          TOKEN: ${{ secrets.BOOKINGPRO_CRON_SECRET }}
+        run: |
+          set +x
+          test -n "$URL" && test -n "$TOKEN"
+          curl --silent --show-error --fail-with-body --max-time 60 --request POST --header "Authorization: Bearer $TOKEN" "$URL"

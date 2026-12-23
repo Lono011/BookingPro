@@ -1,0 +1,49 @@
+{
+  "name": "bookingpro",
+  "version": "0.8.0",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "setup:local": "node scripts/setup-local.mjs",
+    "telegram:webhook": "node --env-file=.env.local scripts/telegram-webhook.mjs",
+    "local": "node scripts/start-local.mjs",
+    "telegram:setup": "node --use-env-proxy scripts/telegram-setup.mjs",
+    "telegram:local": "node --use-env-proxy --env-file=.env.local scripts/telegram-local.mjs",
+    "prestart": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/preflight.mjs",
+    "setup:hosting": "node scripts/setup-hosting.mjs",
+    "test:hosted-demo": "node tests/integration/hosted-demo.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "lucide-react": "^0.577.0",
+    "@supabase/supabase-js": "^2.98.0",
+    "@supabase/ssr": "^0.9.0",
+    "zod": "^4.3.6",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.5.3",
+    "vitest": "^4.1.0",
+    "@playwright/test": "^1.58.0",
+    "tailwindcss": "^4.2.0",
+    "@tailwindcss/postcss": "^4.2.0"
+  }
+}

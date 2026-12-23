@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+.next
+out
+.env*
+data
+*.sqlite*
+*.log
+*.tsbuildinfo
+playwright-report
+test-results
+.bookingpro
+docs/screenshots
